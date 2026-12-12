@@ -409,6 +409,42 @@ async function reenviarANexoPos(cuerpo: string, referencia: string, estado: stri
   return new Response('Reintentar', { status: 500 });
 }
 
+// ---------- Reenvío a NetxStream ----------
+// NetxStream cobra con la misma cuenta de Wompi. Sus referencias (NXS-…) se reenvían con el cuerpo
+// exacto que mandó Wompi, sin firma propia: NetxStream verifica el checksum de Wompi por su cuenta.
+// No se escribe nada en la base de NexoBar.
+const PREFIJO_NETXSTREAM = 'NXS-';
+const NETXSTREAM_WEBHOOK_URL_DEFECTO = 'https://netxprostream.com/api/pagos/webhook/wompi';
+// NetxStream consulta dos veces la API de Wompi (hasta 7 s cada una) antes de responder
+const ESPERA_NETXSTREAM_MS = 20_000;
+
+// 200 a Wompi solo si NetxStream respondió 200; cualquier otro código (incluidas las redirecciones),
+// error de red o espera de más de 20 s devuelve 500 para que Wompi reintente.
+async function reenviarANetxStream(cuerpo: string, referencia: string, estado: string): Promise<Response> {
+  // NETXSTREAM_WEBHOOK_URL solo se lee en ambiente de pruebas: en producción no puede desviar pagos
+  const url = (Deno.env.get('WOMPI_ENVIRONMENT') === 'test' && Deno.env.get('NETXSTREAM_WEBHOOK_URL'))
+    || NETXSTREAM_WEBHOOK_URL_DEFECTO;
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: cuerpo,
+      // Una redirección no cuenta como entrega ni lleva el evento a otro sitio
+      redirect: 'manual',
+      signal: AbortSignal.timeout(ESPERA_NETXSTREAM_MS),
+    });
+    await res.body?.cancel();
+    if (res.status === 200) {
+      console.log('Reenviado a NetxStream', referencia, estado, res.status);
+      return ok();
+    }
+    console.error('Reenvío NetxStream: respondió', res.status, referencia, estado);
+  } catch (err) {
+    console.error('Reenvío NetxStream: sin respuesta', referencia, estado, (err as Error)?.message ?? err);
+  }
+  return new Response('Reintentar', { status: 500 });
+}
+
 async function leerCompra(referencia: string): Promise<Compra | null> {
   const { data } = await supabase
     .from('compras')
@@ -519,7 +555,7 @@ Deno.serve(async (req) => {
     return barrido();
   }
 
-  // Se lee como texto para poder reenviar a NexoPos exactamente lo que mandó Wompi
+  // Se lee como texto para poder reenviar a NexoPos y NetxStream exactamente lo que mandó Wompi
   const cuerpo = await req.text();
   let event: WompiEvent;
   try {
@@ -544,6 +580,11 @@ Deno.serve(async (req) => {
   // Pagos de NexoPos: se reenvían en cualquier estado y aquí no se escribe nada
   if (String(tx.reference).startsWith(PREFIJO_NEXOPOS)) {
     return reenviarANexoPos(cuerpo, String(tx.reference), String(tx.status ?? ''));
+  }
+
+  // Pagos de NetxStream: igual que NexoPos, en cualquier estado y sin escribir nada aquí
+  if (String(tx.reference).startsWith(PREFIJO_NETXSTREAM)) {
+    return reenviarANetxStream(cuerpo, String(tx.reference), String(tx.status ?? ''));
   }
 
   const { data: compra, error } = await supabase

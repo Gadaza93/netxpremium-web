@@ -86,6 +86,18 @@ supabase secrets set \
 
 Sin esos secretos, un pago `NEXOPOS-…` responde 500 y Wompi lo reintenta. Los pagos de NexoBar (`NXB-…`) no cambian.
 
+**Pagos de NetxStream.** También usan el mismo comercio de Wompi, con referencias `NXS-…`. Después de verificar la firma, el tipo de evento y el ambiente, este webhook reenvía esos eventos (en cualquier estado) a `https://netxprostream.com/api/pagos/webhook/wompi` con el cuerpo exacto que mandó Wompi y solo `Content-Type: application/json`. No lleva firma propia: NetxStream verifica el checksum de Wompi por su cuenta. Aquí no se escribe nada en la base.
+
+- **No requiere secretos nuevos.** `NETXSTREAM_WEBHOOK_URL` existe solo para pruebas: se lee únicamente con `WOMPI_ENVIRONMENT=test`.
+- A Wompi se le responde 200 solo si NetxStream responde 200. Cualquier otro código (incluidas las redirecciones, que no se siguen), un error de red o una espera de más de 20 s devuelven 500 y Wompi reintenta. Son 20 s porque NetxStream consulta dos veces la API de Wompi, hasta 7 s cada vez.
+- La URL de eventos configurada en el panel de Wompi de producción **sigue siendo la de NexoBar** (`https://fthjtbhxqqzqpyhtynaa.supabase.co/functions/v1/wompi-webhook`). No se cambia.
+
+**Pruebas del reenvío.** Corren con Node 24, sin instalar nada y sin secretos reales: cargan el `index.ts` real con un `Deno` falso, un doble de supabase-js que registra cada acceso a la base y un `fetch` falso.
+
+```bash
+node --test supabase/functions/wompi-webhook/index.test.mjs
+```
+
 `--no-verify-jwt` se usa porque el visitante de la landing y Wompi no tienen sesión de Supabase. La seguridad la dan dos cosas:
 - el precio se lee del servidor;
 - la firma del webhook se verifica con el secreto de eventos.
