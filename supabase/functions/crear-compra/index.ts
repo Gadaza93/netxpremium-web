@@ -8,6 +8,10 @@ import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 
 const WOMPI_CHECKOUT_URL = 'https://checkout.wompi.co/p/';
 
+// Pausa de compras: la app NexoBar ya corre en el VPS y los pagos aún crean el comercio en el Supabase anterior,
+// así que quien pague no podría entrar. Con false se reactiva (junto con la misma constante de nexobar.html).
+const COMPRA_EN_PAUSA = true;
+
 // Máximo de compras que una misma IP puede iniciar en la ventana (frena bots que llenan la tabla)
 const LIMITE_POR_IP = 5;
 const VENTANA_MIN = 10;
@@ -166,6 +170,10 @@ Deno.serve(async (req) => {
   }
 
   if (req.method !== 'POST') return json({ error: 'Método no permitido.' }, 405, cors);
+
+  if (COMPRA_EN_PAUSA) {
+    return json({ error: 'La compra en línea está en pausa. Escríbenos por WhatsApp al 305 248 4278 y te ayudamos.' }, 503, cors);
+  }
 
   let body: Record<string, unknown>;
   try {
