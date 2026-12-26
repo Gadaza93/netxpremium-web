@@ -1208,6 +1208,19 @@
 
     // Compra de NexoBar POS: los planes y el checkout de Wompi vienen de la Edge Function crear-compra
     const NEXOBAR_COMPRA_API = 'https://fthjtbhxqqzqpyhtynaa.supabase.co/functions/v1/crear-compra';
+
+    // COMPRA EN PAUSA (26-12-2026): la app ya corre en el VPS, pero crear-compra y wompi-webhook siguen creando
+    // el comercio en el Supabase anterior, así que quien pague aquí no podría entrar. Mientras tanto, todos los
+    // «Comprar» abren WhatsApp. Para reactivar el pago en línea cuando los pagos estén en el VPS: poner false.
+    const COMPRA_EN_PAUSA = true;
+
+    function enlaceCompraWhatsApp(planId) {
+      const nombres = { basico: 'Plan Básico', pro: 'Plan Pro' };
+      const nombre = nombres[String(planId || '').replace(/_anual$/, '')];
+      const detalle = nombre ? ` (${nombre}, pago ${planId.endsWith('_anual') ? 'anual' : 'mensual'})` : '';
+      return `https://wa.me/573052484278?text=${encodeURIComponent(`Hola Netxpremium! Quiero comprar NexoBar POS${detalle} para mi negocio.`)}`;
+    }
+
     let compraTrigger = null;
     let planesCargados = false;
     let planesNexobar = [];
@@ -1220,6 +1233,11 @@
 
     // planId opcional ('basico', 'pro_anual'…): llega desde las tarjetas de la sección Planes
     function openCompra(planId) {
+      if (COMPRA_EN_PAUSA) {
+        window.open(enlaceCompraWhatsApp(planId), '_blank', 'noopener,noreferrer');
+        return;
+      }
+
       const switcher = document.getElementById('app-switcher');
       // Desde el selector, el foco vuelve al botón que lo abrió, no al "Comprar" que queda oculto
       compraTrigger = switcher.classList.contains('is-open') ? appSwitcherTrigger : document.activeElement;
@@ -1460,6 +1478,7 @@
 
     async function submitCompra(event) {
       event.preventDefault();
+      if (COMPRA_EN_PAUSA) return;
       const form = event.target;
       const submit = document.getElementById('compra-submit');
       const plan = form.querySelector('input[name="plan"]:checked');
@@ -1528,7 +1547,11 @@
       obtenerPlanes().then(hidratarPlanes).catch(err => console.warn('Precios: se muestran los del HTML', err));
 
       // /pago y el selector de apps de la agencia enlazan a /nexobar?comprar=1
-      if (new URLSearchParams(location.search).has('comprar')) openCompra();
+      if (new URLSearchParams(location.search).has('comprar')) {
+        // Sin clic del visitante el navegador bloquea las pestañas nuevas: en pausa se va directo a WhatsApp
+        if (COMPRA_EN_PAUSA) location.replace(enlaceCompraWhatsApp());
+        else openCompra();
+      }
     });
   </script>
 </body>
