@@ -249,7 +249,8 @@
         if (!isIntersecting) return;
         io.unobserve(s);
         const texto = s.textContent.trim();
-        const final = Number(texto.replace(/\D/g, ''));
+        // El precio puede llegar del servidor mientras cuenta: manda data-valor si existe
+        const destino = () => s.dataset.valor || texto;
         // Ancho fijo mientras cuenta para que el texto de al lado no salte
         s.style.display = 'inline-block';
         s.style.minWidth = `${s.getBoundingClientRect().width}px`;
@@ -257,7 +258,7 @@
         const DURA = 1100;
         const paso = (ahora) => {
           const t = Math.min(1, (ahora - inicio) / DURA);
-          s.textContent = t < 1 ? `$${Math.round(final * suave(t)).toLocaleString('es-CO')}` : texto;
+          s.textContent = t < 1 ? `$${Math.round(Number(destino().replace(/\D/g, '')) * suave(t)).toLocaleString('es-CO')}` : destino();
           if (t < 1) requestAnimationFrame(paso);
         };
         requestAnimationFrame(paso);

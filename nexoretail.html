@@ -106,9 +106,21 @@
     /* Tabla comparativa de planes */
     .tabla-planes th, .tabla-planes td { padding: 12px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
     .tabla-planes tbody tr:last-child th, .tabla-planes tbody tr:last-child td { border-bottom: 0; }
+    /* En celular: la función ocupa todo el ancho y debajo van los tres planes, sin deslizar.
+       Los role="…" de la tabla conservan su lectura en lectores de pantalla al cambiar el display. */
+    @media (max-width: 639px) {
+      .tabla-planes, .tabla-planes thead, .tabla-planes tbody { display: block; }
+      .tabla-planes tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tabla-planes thead { position: sticky; top: 76px; z-index: 5; background: #23262f; border-radius: 1rem 1rem 0 0; }
+      .tabla-planes thead th:first-child { display: none; }
+      .tabla-planes thead th { padding: 12px 2px; font-size: 13px; }
+      .tabla-planes tbody th { grid-column: 1 / -1; padding: 12px 14px 2px; border-bottom: 0; text-align: center; color: #94A3B8; font-size: 13px; }
+      .tabla-planes tbody td:not(.text-slate-500) { color: #F1F5F9; }
+      .tabla-planes tbody td { padding: 4px 4px 12px; font-size: 13px; overflow-wrap: anywhere; }
+    }
   </style>
   <!-- Después del <style> propio: las utilidades de Tailwind deben ganar en la cascada, como con el CDN -->
-  <link rel="stylesheet" href="/assets/nexoretail.css?v=33b3014b8a">
+  <link rel="stylesheet" href="/assets/nexoretail.css?v=07d236f036">
 </head>
 <body class="overflow-x-hidden selection:bg-brand-500 selection:text-white">
 
@@ -128,14 +140,14 @@
         </div>
       </a>
 
-      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+      <div class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-300">
         <a href="#beneficios" class="hover:text-white transition-colors">Beneficios</a>
         <a href="#como-funciona" class="hover:text-white transition-colors">Cómo funciona</a>
         <a href="#planes" class="hover:text-white transition-colors">Planes</a>
         <a href="#faq" class="hover:text-white transition-colors">Preguntas</a>
       </div>
 
-      <div class="hidden md:flex items-center gap-4">
+      <div class="hidden lg:flex items-center gap-4">
         <a href="https://nexoretail.netxpremium.com" target="_blank" rel="noopener noreferrer" class="border border-white/10 text-slate-300 hover:text-white hover:border-brand-500/50 hover:bg-white/5 transition-all px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
           <i data-lucide="log-in" class="w-4 h-4"></i>
           <span>Ingresar</span>
@@ -147,7 +159,7 @@
         </a>
       </div>
 
-      <button onclick="toggleDrawer()" aria-label="Abrir menú" class="md:hidden text-slate-300 hover:text-white p-2">
+      <button onclick="toggleDrawer()" aria-label="Abrir menú" class="lg:hidden text-slate-300 hover:text-white p-2">
         <i data-lucide="menu" class="w-6 h-6"></i>
       </button>
     </div>
@@ -532,31 +544,31 @@
     <!-- Tabla comparativa -->
     <div class="mt-14">
       <h3 class="text-xl font-bold text-white text-center mb-6">Compara los planes</h3>
-      <div class="glass-panel rounded-2xl overflow-x-auto">
-        <table class="tabla-planes w-full min-w-[640px] text-sm text-left">
-          <thead>
-            <tr class="text-white">
-              <th scope="col" class="font-semibold text-slate-400 text-xs uppercase tracking-wider font-mono">Función</th>
-              <th scope="col" class="font-bold text-center">Básico</th>
-              <th scope="col" class="font-bold text-center text-brand-300">Pro</th>
-              <th scope="col" class="font-bold text-center">Empresarial</th>
+      <div class="glass-panel rounded-2xl sm:overflow-x-auto">
+        <table role="table" class="tabla-planes w-full sm:min-w-[640px] text-sm text-left">
+          <thead role="rowgroup">
+            <tr role="row" class="text-white">
+              <th role="columnheader" scope="col" class="font-semibold text-slate-400 text-xs uppercase tracking-wider font-mono">Función</th>
+              <th role="columnheader" scope="col" class="font-bold text-center">Básico</th>
+              <th role="columnheader" scope="col" class="font-bold text-center text-brand-300">Pro</th>
+              <th role="columnheader" scope="col" class="font-bold text-center">Empresarial</th>
             </tr>
           </thead>
-          <tbody class="text-slate-300">
-            <tr><th scope="row" class="font-medium">Precio mensual</th><td class="text-center font-mono text-white">$49.900</td><td class="text-center font-mono text-white">$119.900</td><td class="text-center font-mono text-white">$249.900</td></tr>
-            <tr><th scope="row" class="font-medium">Cajas</th><td class="text-center">1</td><td class="text-center">Hasta 3</td><td class="text-center">Sin límite</td></tr>
-            <tr><th scope="row" class="font-medium">Usuarios</th><td class="text-center">2</td><td class="text-center">Hasta 6</td><td class="text-center">Sin límite</td></tr>
-            <tr><th scope="row" class="font-medium">Sedes</th><td class="text-center">1</td><td class="text-center">1</td><td class="text-center">Varias</td></tr>
-            <tr><th scope="row" class="font-medium">Caja, lector, ventas por peso, presentaciones y combos</th><td class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td></tr>
-            <tr><th scope="row" class="font-medium">Clientes, fiado, abonos y devoluciones</th><td class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td></tr>
-            <tr><th scope="row" class="font-medium">Compras, proveedores, cuentas por pagar e inventario</th><td class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td></tr>
-            <tr><th scope="row" class="font-medium">Turnos y cierres de caja</th><td class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td></tr>
-            <tr><th scope="row" class="font-medium">Listas de precio y promociones automáticas</th><td class="text-center text-slate-500">—</td><td class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td></tr>
-            <tr><th scope="row" class="font-medium">Lotes y vencimientos</th><td class="text-center text-slate-500">—</td><td class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td></tr>
-            <tr><th scope="row" class="font-medium">Utilidad neta, gastos, valor del inventario y exportar a Excel</th><td class="text-center text-slate-500">—</td><td class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td></tr>
-            <tr><th scope="row" class="font-medium">Panel del dueño en el celular</th><td class="text-center">Resumen del día</td><td class="text-center">Completo</td><td class="text-center">Completo, todas las sedes</td></tr>
-            <tr><th scope="row" class="font-medium">Traslados entre sedes</th><td class="text-center text-slate-500">—</td><td class="text-center text-slate-500">—</td><td class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td></tr>
-            <tr><th scope="row" class="font-medium">Facturación electrónica DIAN <span class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/25 whitespace-nowrap">Próximamente</span></th><td class="text-center">Complemento</td><td class="text-center">300 documentos al mes</td><td class="text-center">1.000 documentos al mes</td></tr>
+          <tbody role="rowgroup" class="text-slate-300">
+            <tr role="row"><th role="rowheader" scope="row" class="font-medium">Precio mensual</th><td role="cell" class="text-center font-mono text-white">$49.900</td><td role="cell" class="text-center font-mono text-white">$119.900</td><td role="cell" class="text-center font-mono text-white">$249.900</td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="font-medium">Cajas</th><td role="cell" class="text-center">1</td><td role="cell" class="text-center">Hasta 3</td><td role="cell" class="text-center">Sin límite</td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="font-medium">Usuarios</th><td role="cell" class="text-center">2</td><td role="cell" class="text-center">Hasta 6</td><td role="cell" class="text-center">Sin límite</td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="font-medium">Sedes</th><td role="cell" class="text-center">1</td><td role="cell" class="text-center">1</td><td role="cell" class="text-center">Varias</td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="font-medium">Caja, lector, ventas por peso, presentaciones y combos</th><td role="cell" class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td role="cell" class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td role="cell" class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="font-medium">Clientes, fiado, abonos y devoluciones</th><td role="cell" class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td role="cell" class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td role="cell" class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="font-medium">Compras, proveedores, cuentas por pagar e inventario</th><td role="cell" class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td role="cell" class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td role="cell" class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="font-medium">Turnos y cierres de caja</th><td role="cell" class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td role="cell" class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td role="cell" class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="font-medium">Listas de precio y promociones automáticas</th><td role="cell" class="text-center text-slate-500">—</td><td role="cell" class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td role="cell" class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="font-medium">Lotes y vencimientos</th><td role="cell" class="text-center text-slate-500">—</td><td role="cell" class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td role="cell" class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="font-medium">Utilidad neta, gastos, valor del inventario y exportar a Excel</th><td role="cell" class="text-center text-slate-500">—</td><td role="cell" class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td><td role="cell" class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="font-medium">Panel del dueño en el celular</th><td role="cell" class="text-center">Resumen del día</td><td role="cell" class="text-center">Completo</td><td role="cell" class="text-center">Completo, todas las sedes</td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="font-medium">Traslados entre sedes</th><td role="cell" class="text-center text-slate-500">—</td><td role="cell" class="text-center text-slate-500">—</td><td role="cell" class="text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-400 inline"></i><span class="sr-only">Incluido</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row" class="font-medium">Facturación electrónica DIAN <span class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/25 whitespace-nowrap">Próximamente</span></th><td role="cell" class="text-center">Complemento</td><td role="cell" class="text-center">300 documentos al mes</td><td role="cell" class="text-center">1.000 documentos al mes</td></tr>
           </tbody>
         </table>
       </div>
@@ -762,14 +774,16 @@
   </footer>
 
   <!-- Aviso de cookies y almacenamiento local -->
-  <div id="cookie-banner" role="region" aria-label="Aviso de cookies" class="hidden fixed bottom-4 left-4 right-20 md:right-auto md:max-w-md z-[45] rounded-2xl border border-white/10 bg-grafito-850 p-4 shadow-2xl shadow-black/50">
-    <p class="text-xs text-slate-300 leading-relaxed">
-      Utilizamos cookies y almacenamiento local estrictamente necesarios para mejorar tu experiencia. Al continuar navegando, aceptas nuestra
-      <a href="/privacidad#almacenamiento" class="text-brand-300 underline underline-offset-2 hover:text-white">Política de Cookies y Privacidad</a>.
+  <div id="cookie-banner" role="region" aria-label="Aviso de cookies" class="hidden fixed bottom-3 left-3 right-20 sm:right-auto sm:max-w-sm z-[45] rounded-2xl border border-white/10 bg-grafito-850 px-3 py-2.5 shadow-2xl shadow-black/50">
+    <div class="flex items-center gap-3">
+    <p class="flex-1 text-xs text-slate-300 leading-snug">
+      Solo usamos cookies necesarias.
+      <a href="/privacidad#almacenamiento" class="text-brand-300 underline underline-offset-2 hover:text-white">Ver política</a>
     </p>
-    <button type="button" onclick="acceptCookies()" class="mt-3 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs transition-colors">
+    <button type="button" onclick="acceptCookies()" class="shrink-0 px-4 min-h-[40px] rounded-lg bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs transition-colors">
       Aceptar
     </button>
+    </div>
   </div>
 
   <a href="https://wa.me/573052484278" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 transition-transform hover:scale-110">

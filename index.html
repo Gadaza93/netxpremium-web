@@ -271,10 +271,10 @@
     @media (min-width: 768px) { .redes { justify-content: flex-start; } }
   </style>
   <!-- Después del <style> propio: las utilidades de Tailwind deben ganar en la cascada, como con el CDN -->
-  <link rel="stylesheet" href="/assets/app.css?v=2a14738e95">
+  <link rel="stylesheet" href="/assets/app.css?v=8d47c9f06c">
   <!-- Capa de movimiento (animaciones). Para quitarla, borra estas dos líneas -->
   <link rel="stylesheet" href="/assets/motion.css?v=991ef865c2">
-  <script defer src="/assets/motion.js?v=c9838069c4"></script>
+  <script defer src="/assets/motion.js?v=a4a8d4ebae"></script>
 </head>
 <body class="overflow-x-hidden selection:bg-indigo-500 selection:text-white">
 
@@ -298,7 +298,7 @@
         </div>
       </a>
 
-      <div class="nav-links hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+      <div class="nav-links hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
         <div class="apps-menu" data-menu>
           <button type="button" id="apps-toggle" class="apps-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="apps-panel">
             <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span> Sistemas <i data-lucide="chevron-down" class="w-4 h-4"></i>
@@ -347,7 +347,7 @@
         <a href="#contacto" class="hover:text-white transition-colors">Contacto</a>
       </div>
 
-      <div class="hidden md:flex items-center gap-3">
+      <div class="hidden lg:flex items-center gap-3">
         <button type="button" onclick="openAppSwitcher()" aria-haspopup="dialog" aria-controls="app-switcher" class="border border-white/10 text-slate-300 hover:text-white hover:border-indigo-500/50 hover:bg-white/5 transition-all px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
           <i data-lucide="layout-grid" class="w-4 h-4"></i>
           <span>Ingresar</span>
@@ -387,7 +387,7 @@
         </div>
       </div>
 
-      <button onclick="toggleDrawer()" aria-label="Abrir menú" class="md:hidden text-slate-300 hover:text-white p-2">
+      <button onclick="toggleDrawer()" aria-label="Abrir menú" class="lg:hidden text-slate-300 hover:text-white p-2">
         <i data-lucide="menu" class="w-6 h-6"></i>
       </button>
     </div>
@@ -684,7 +684,7 @@
           <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>Turnos y cierre de caja con cuadre</li>
           <li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>Inventario de bebidas que se descuenta solo</li>
         </ul>
-        <p class="mt-6 text-sm text-slate-400">Desde <span class="font-mono font-bold text-white text-base">$49.990</span> COP al mes</p>
+        <p class="mt-6 text-sm text-slate-400">Desde <s data-nexobar-regular class="hidden font-mono"></s> <span data-nexobar-desde class="font-mono font-bold text-white text-base">$49.990</span> COP al mes</p>
         <div class="mt-4 grid grid-cols-2 gap-2">
           <a href="/nexobar" class="bg-indigo-600 hover:bg-indigo-500 text-white inline-flex items-center justify-center gap-1.5 py-3 rounded-xl text-sm font-semibold transition-all">
             Conocer
@@ -879,7 +879,7 @@
       <a href="/planes#nexobar" class="glass-card rounded-2xl p-6 flex flex-col">
         <span class="text-sm font-bold text-white">NexoBar</span>
         <span class="text-xs text-slate-400">Planes Básico y Pro</span>
-        <span class="mt-4 text-sm text-slate-400">Desde <span class="font-mono font-bold text-white text-lg">$49.990</span>/mes</span>
+        <span class="mt-4 text-sm text-slate-400">Desde <s data-nexobar-regular class="hidden font-mono"></s> <span data-nexobar-desde class="font-mono font-bold text-white text-lg">$49.990</span>/mes</span>
         <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-300">Ver planes <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
       </a>
       <a href="/planes#nexopos" class="glass-card rounded-2xl p-6 flex flex-col">
@@ -1265,14 +1265,16 @@
   </footer>
 
   <!-- Aviso de cookies y almacenamiento local -->
-  <div id="cookie-banner" role="region" aria-label="Aviso de cookies" class="hidden fixed bottom-4 left-4 right-20 md:right-auto md:max-w-md z-[45] rounded-2xl border border-white/10 bg-obsidian-850 p-4 shadow-2xl shadow-black/50">
-    <p class="text-xs text-slate-300 leading-relaxed">
-      Utilizamos cookies y almacenamiento local estrictamente necesarios para mejorar tu experiencia. Al continuar navegando, aceptas nuestra
-      <a href="/privacidad#almacenamiento" class="text-indigo-300 underline underline-offset-2 hover:text-white">Política de Cookies y Privacidad</a>.
+  <div id="cookie-banner" role="region" aria-label="Aviso de cookies" class="hidden fixed bottom-3 left-3 right-20 sm:right-auto sm:max-w-sm z-[45] rounded-2xl border border-white/10 bg-obsidian-850 px-3 py-2.5 shadow-2xl shadow-black/50">
+    <div class="flex items-center gap-3">
+    <p class="flex-1 text-xs text-slate-300 leading-snug">
+      Solo usamos cookies necesarias.
+      <a href="/privacidad#almacenamiento" class="text-indigo-300 underline underline-offset-2 hover:text-white">Ver política</a>
     </p>
-    <button type="button" onclick="acceptCookies()" class="mt-3 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-colors">
+    <button type="button" onclick="acceptCookies()" class="shrink-0 px-4 min-h-[40px] rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-colors">
       Aceptar
     </button>
+    </div>
   </div>
 
   <a href="https://wa.me/573052484278" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 transition-transform hover:scale-110">
@@ -1505,6 +1507,26 @@
       // Enlaces antiguos a /?comprar=1 ahora abren la compra en la página de NexoBar
       if (new URLSearchParams(location.search).has('comprar')) location.replace('/nexobar?comprar=1');
     });
+
+    // Precio «desde» de NexoBar: con cupos de fundador, el normal va tachado (misma fuente que cobra el checkout).
+    // Si la consulta falla, queda el precio normal del HTML.
+    fetch('https://fthjtbhxqqzqpyhtynaa.supabase.co/functions/v1/crear-compra')
+      .then(res => res.ok ? res.json() : null)
+      .then(datos => {
+        const basico = ((datos && datos.planes) || []).find(p => p.id === 'basico');
+        if (!basico || !basico.precio_cop) return;
+        const fmt = n => '$' + Math.round(Number(n)).toLocaleString('es-CO');
+        document.querySelectorAll('[data-nexobar-desde]').forEach(el => {
+          el.dataset.valor = fmt(basico.precio_cop); // lo lee el contador de motion.js si ya está contando
+          el.textContent = el.dataset.valor;
+        });
+        if (!basico.precio_regular_cop) return;
+        document.querySelectorAll('[data-nexobar-regular]').forEach(el => {
+          el.textContent = fmt(basico.precio_regular_cop);
+          el.classList.remove('hidden');
+        });
+      })
+      .catch(() => {});
   </script>
 </body>
 </html>
