@@ -1236,6 +1236,7 @@
     // planId opcional ('basico', 'pro_anual'…): llega desde las tarjetas de la sección Planes
     function openCompra(planId) {
       if (COMPRA_EN_PAUSA) {
+        closeAppSwitcher(); // el «Comprar» del selector de apps lo dejaba abierto tapando la página
         window.open(enlaceCompraWhatsApp(planId), '_blank', 'noopener,noreferrer');
         return;
       }
